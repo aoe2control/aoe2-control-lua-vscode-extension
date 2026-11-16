@@ -553,9 +553,15 @@ function Object:GetTargetPosition() end
 ---@return Vector3|nil
 function Object:GetActionTargetPosition() end
 
+---Projectiles only: the point the projectile flies to (z = 0), including the miss and target lead.
+---On a miss it flies on to the ground, at most 2 tiles further.
+---@return Vector3|nil
+function Object:GetImpactPosition() end
+
 ---@return Object|nil
 function Object:GetTargetObject() end
 
+---For a projectile in flight, the unit flight direction on the ground.
 ---@return Vector3
 function Object:GetDirection() end
 

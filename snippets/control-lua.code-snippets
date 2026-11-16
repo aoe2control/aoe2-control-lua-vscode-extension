@@ -173,12 +173,22 @@
 	"Action target position": {
 		"prefix": "action-target",
 		"body": [
-			"local impactPos = ${1:object}:GetActionTargetPosition()",
+			"local targetPos = ${1:object}:GetActionTargetPosition()",
+			"if targetPos then",
+			"    $0",
+			"end"
+		],
+		"description": "Read the target position of an object's current action."
+	},
+	"Projectile impact position": {
+		"prefix": "impact",
+		"body": [
+			"local impactPos = ${1:projectile}:GetImpactPosition()",
 			"if impactPos then",
 			"    $0",
 			"end"
 		],
-		"description": "Read the current action target position, such as a projectile impact position."
+		"description": "Read where a projectile will land."
 	},
 	"Vector2 constructor": {
 		"prefix": "vec2",
