@@ -1,11 +1,11 @@
 # Changelog
 
-The extension's version follows the CONTROL version its definitions describe: 1.1.x matches
-CONTROL 1.1.
+The extension version matches the CONTROL version its definitions describe.
 
-## Unreleased
+## 1.1.6 (2026-12-25)
 
 - Added completion and hover help for `Input.Button()` and `Input.CaptureKey()` and an `input-button` snippet for `Render()`.
+- Added `Object:GetImpactPosition()` and the `impact` snippet. Updated `Object:GetDirection()` help for projectiles in flight.
 
 ## 1.1.4 (2026-10-26)
 

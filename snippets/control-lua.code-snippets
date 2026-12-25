@@ -204,7 +204,7 @@
 			"    $0",
 			"end"
 		],
-		"description": "Read where a projectile will land."
+		"description": "Read a projectile's flight target, including lead and misses."
 	},
 	"Vector2 constructor": {
 		"prefix": "vec2",
