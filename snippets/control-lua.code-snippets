@@ -35,6 +35,22 @@
 		],
 		"description": "CONTROL lifecycle: Called every frame. Use for drawing overlays and read-only queries; avoid game commands."
 	},
+	"Overlay button": {
+		"prefix": "input-button",
+		"body": [
+			"local from, to = Vector2(30, 140), Vector2(170, 182)",
+			"RenderRectFilled(from, to, Color(28, 48, 72, 230), 4, 0)",
+			"RenderText(\"${1:Help}\", Vector2(100, 161), 18, Color(255, 255, 255, 255), true)",
+			"if Input.Button(\"${2:help}\", from, to) then",
+			"    ${3:showHelp} = not ${3:showHelp}",
+			"end",
+			"if ${3:showHelp} then",
+			"    Input.CaptureKey(Key.${4:H})",
+			"    $0",
+			"end"
+		],
+		"description": "Draw a clickable button in Render() and reserve a key while the panel is open."
+	},
 	"End callback": {
 		"prefix": "End",
 		"body": [

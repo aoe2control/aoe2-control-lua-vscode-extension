@@ -1447,6 +1447,28 @@ function RenderMinimapRect(worldPos, width, height, color, thickness) end
 function RenderMinimapRectFilled(worldPos, width, height, color) end
 
 -- =============================================================================
+-- OVERLAY INPUT — Render() only
+-- =============================================================================
+
+---@class Input
+Input = {}
+
+---Register an invisible left-click rectangle each Render(). Draw it separately.
+---A press and release inside the same button count once. Last registered wins on overlap.
+---Up to 128 buttons per instance per frame. Disabled in Tournament Mode.
+---@param id string Stable ID, unique within this instance's frame (1 to 64 bytes).
+---@param from Vector2 Top-left screen pixel, inclusive.
+---@param to Vector2 Bottom-right screen pixel, exclusive. Both dimensions must be positive.
+---@return boolean clicked True once per completed click, at most once per frame.
+function Input.Button(id, from, to) end
+
+---Call each Render() while a panel needs a key, before the press starts.
+---Blocks game-window presses, repeats, typed characters and release, including in game chat.
+---IsKeyPressed still works. Arrow-key camera scrolling can still act. Disabled in Tournament Mode.
+---@param vkCode integer Keyboard virtual-key code (8 to 254), such as Key.H. Skip Key.None and mouse buttons.
+function Input.CaptureKey(vkCode) end
+
+-- =============================================================================
 -- SETTINGS API — Add* only from Load(); Get* from anywhere
 -- =============================================================================
 
@@ -1523,7 +1545,7 @@ function Settings.GetKeybind(key, defaultVkCode) end
 ---@return Color
 function Settings.GetColor(key, defaultColor) end
 
----Check if key is pressed. Use with Settings.GetKeybind for hotkeys. Returns false while the game window is not focused.
+---Read the held state, including captured keys and mouse buttons. Returns false while the game window is not focused.
 ---@param vkCode integer
 ---@return boolean
 function IsKeyPressed(vkCode) end
@@ -2984,7 +3006,7 @@ Technology = {
 }
 
 ---@enum Key
----Virtual key codes for keybinds. Use with Settings.AddKeybind and Settings.GetKeybind.
+---Virtual key codes for keybinds and IsKeyPressed. Input.CaptureKey accepts keyboard keys only.
 Key = {
     None = 0,
     LButton = 0x01,

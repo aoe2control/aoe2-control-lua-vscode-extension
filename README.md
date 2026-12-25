@@ -9,7 +9,7 @@ Definitive Edition.
 - Adds the CONTROL Lua API to the [Lua Language Server](https://marketplace.visualstudio.com/items?itemName=sumneko.lua):
   every function, type and enum with its parameters, return values and a short description.
 - Adds snippets for the module callbacks and common patterns. Their prefixes are the callback
-  names (`Load`, `Update`, ...) and short names such as `control-module`, `game-options` and
+  names (`Load`, `Update`, ...) and short names such as `control-module`, `input-button`, `game-options` and
   `ipc-drain`.
 
 ## Setup

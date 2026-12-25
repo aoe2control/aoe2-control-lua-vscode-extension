@@ -3,6 +3,10 @@
 The extension's version follows the CONTROL version its definitions describe: 1.1.x matches
 CONTROL 1.1.
 
+## Unreleased
+
+- Added completion and hover help for `Input.Button()` and `Input.CaptureKey()` and an `input-button` snippet for `Render()`.
+
 ## 1.1.4 (2026-10-26)
 
 - The definitions match the CONTROL 1.1.4 Lua API. New: the `class` array in `ObjectStates`, the
